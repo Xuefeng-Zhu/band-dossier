@@ -1,24 +1,36 @@
 # Dossier
 
-Dossier is a company research service built for the Dossier track of the BAND Dark Factory Buildathon. Enter a company domain to get a profile whose findings link back to supporting excerpts. Xuefeng Zhu maintains the repository. A three-seat Band Desktop factory built and independently reviewed four successive stages after one human dispatch. [Repository owner](https://github.com/Xuefeng-Zhu) · [Official submission instructions](https://github.com/band-ai/sf-buildathon-2026/blob/704324580f8ac1f893dc2e0a0339b9b3905e7707/docs/participant-guide.md#check-and-submit)
+Dossier turns a company domain into a research profile with quoted sources. It shows competing values, tracks what changed over time, and can research several companies under a shared budget.
+
+**Xuefeng Zhu · Dossier track · BAND Dark Factory Buildathon, San Francisco & Remote.** Three Band Desktop seats took one human dispatch through four accepted stages in **1h 56m 44s** of room time. The independent Reviewer sent two candidates back after their public checks passed. [Presentation](docs/dossier-presentation.pdf) · [Factory and run evidence](FACTORY.md)
+
+| Judging area | Evidence from this build |
+| --- | --- |
+| Factory | Four accepted stage revisions. Stage 4 passed **153/153** shipped checks and **190/190** independent checks. [Accepted revisions](docs/verification.md) |
+| Agent teamwork | One dispatch. The Coordinator advanced after the Reviewer accepted the Implementer’s exact commit. [Run closeout](room.json#L18136) |
+| App | Chromium covered six routes at 375 px and 1440 px. The live Runway response matched **4/6** core fields after normalizing the city. Legal name was unknown, and the selected funding figure was a $2 million seed round. [App checks and live comparison](docs/verification.md) |
+| Research economy | A post-run comparison on the organizer’s public mock corpus found **94/94** correct populated fields at **8.28 units per correct field**. [Workload and spending](FACTORY.md#research-economy) |
 
 ## Run Stage 4
 
-Follow the Stage 4 Docker instructions, then open `http://localhost:8080/` to sign up and research a company. Live research uses your Nimble API quota. [Stage 4 run instructions](stage-4/RUN.md)
+Start Docker and export `NIMBLE_API_KEY` in your shell. From the repository root, build and run the image.
 
-The included Runway dossier is the verbatim response from a separate live run of the accepted Stage 4. It reached `ready` in 114.1 seconds and reported 78 research units. It matched four of six benchmark fields after normalizing the headquarters name. The legal name was unknown, and the service incorrectly returned a $2 million seed round as cumulative funding. [Runway response](dossier-runway.com.json) · [Live comparison](docs/verification.md#live-runway-evidence)
+```sh
+docker build -t dossier-stage-4 stage-4
+docker run --name dossier-stage-4 --cpus 2 --memory 3g \
+  -p 127.0.0.1:8080:8080 -e PORT=8080 -e NIMBLE_API_KEY dossier-stage-4
+```
+
+Open `http://localhost:8080/`, sign up, and enter a domain. To check readiness, run `curl -fsS http://localhost:8080/health` in another terminal. Live research uses your Nimble quota. You can inspect the saved Runway response without making a provider call. [Stage 4 run instructions](stage-4/RUN.md) · [Saved live response](dossier-runway.com.json)
 
 ## Explore the repository
 
-| Path | What to look for |
+| Path | What it contains |
 | --- | --- |
-| [Stage 1](stage-1/) | Company profile API, citations and research budget |
-| [Stage 2](stage-2/) | Browser interface and competing candidate values |
-| [Stage 3](stage-3/) | Executive roles, historical queries and change feed |
-| [Stage 4](stage-4/) | Independent-source attribution, investors, batch budgets and provider failure handling |
-| [Factory](FACTORY.md) and [mandates](mandates/) | Seat responsibilities, setup, delivery protocol and review examples |
-| [Room export](room.json) | Full transcript of the Factory v2 Currency run that produced the four accepted stages |
-| [Verification](docs/verification.md) | Reproduce the organizer checks and trace the results to accepted commits |
-| [Submission checklist](docs/submission-checklist.md) | Judging materials and submission steps |
-
-The final accepted service revision was `ce35abb4b6d635e9d6a82cc928c3bf2884f16fa0`. Stage 4 passed 153/153 public organizer checks, 13/13 currency probes, 12/12 Chromium route and viewport captures, and 190/190 independent checks in the judged run. [Verification details](docs/verification.md)
+| [Stage 1](stage-1/) | Company facts, citations, and a per-build budget |
+| [Stage 2](stage-2/) | The browser app, competing candidates, and rendered evidence |
+| [Stage 3](stage-3/) | Executive roles, historical reads, and a change feed |
+| [Stage 4](stage-4/) | Investors, independent source origins, shared batch budgets, and provider failure handling |
+| [FACTORY.md](FACTORY.md) and [mandates](mandates/) | Seat responsibilities, setup, and rejection-to-fix examples |
+| [Room export](room.json) | The full session that produced the four stage trees |
+| [Verification](docs/verification.md) | Accepted commits and commands to reproduce the shipped checks |
