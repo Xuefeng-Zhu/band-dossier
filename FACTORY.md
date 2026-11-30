@@ -118,6 +118,14 @@ Our 778 units consisted of **480 for 160 rendered extracts**, **250 for ten rese
 
 The separate live Runway build reached `ready` in **114.1 seconds** and reported **78** units. It matched **4/6** core fields after normalizing the headquarters name. Legal name remained unknown, and the service selected the $2 million seed round as cumulative funding. Currency parsing, distinguishing rounds from cumulative funding, and identifying the right company call for separate checks. A matched set of live companies would show whether cheaper gathering preserves those kinds of accuracy. [Live response](dossier-runway.com.json) · [Live comparison](docs/verification.md#live-runway-evidence)
 
+## Follow-up experiments
+
+The experiments archived in PR #2 began after the Reviewer accepted Stage 4 at `ce35abb` on November 22, 2026. They tested ideas for later factory runs. [PR #2 archive](https://github.com/Xuefeng-Zhu/band-dossier/pull/2) · [Accepted run verdict](room.json#L18028)
+
+- **End the turn when waiting for a handoff.** In Run 1, the Reviewer waited inside an active turn and the review request stayed queued, even though the candidate passed 122/122 shipped checks. In Run 2, the Reviewer ended its turn after preparing probes and received the later review request. This illustrated why the accepted factory already used that rule. [Run 1 notes](https://github.com/Xuefeng-Zhu/band-dossier/blob/50ccde7f03310d0dfb79a1ef7d3b3b6fcf7e80bf/runs/run-01/NOTES.md#L32-L43) · [Run 2 notes](https://github.com/Xuefeng-Zhu/band-dossier/blob/50ccde7f03310d0dfb79a1ef7d3b3b6fcf7e80bf/runs/run-02/NOTES.md#L18-L27)
+- **Test company identity on the live web.** Run 9 improved to 12/15 on its chosen live check set, while its Runway build from the same commit matched 1/6 fields. Include companies with namesakes and source pages that quote executives from other firms. [Run 9 notes](https://github.com/Xuefeng-Zhu/band-dossier/blob/50ccde7f03310d0dfb79a1ef7d3b3b6fcf7e80bf/runs/run-09/NOTES.md#L65-L72)
+- **Replay the same evidence when a result regresses.** Run 13 fed saved provider responses into both revisions to determine which field changes came from the code. Replay resolved those comparisons without repeat live builds. [Run 13 notes](https://github.com/Xuefeng-Zhu/band-dossier/blob/50ccde7f03310d0dfb79a1ef7d3b3b6fcf7e80bf/runs/run-13/NOTES.md#L81-L87)
+
 ## Reproduce the setup
 
 Use a fresh workspace with this repository at `band-dossier/` and the pinned organizer checkout at `sf-buildathon-2026/`. Prepare the organizer’s Python environment and Chromium, then start rootless Docker. The `--currency-run` mode expects the result checkout to be named `dossier-full-currency`. [Environment setup](docs/verification.md#reproduce-the-organizer-checks) · [Dispatch template](factory-tools/DISPATCH.md)
