@@ -82,6 +82,10 @@ The shipped checks ran in isolated Docker with mock providers. The currency prob
 
 The restart probe killed and relaunched the service process with two active batch builds. Each had paid one unit and held three more pending. Both ended in a terminal failed state with four units retained per build, and unrelated state survived. Within this run, full-container restart, browser replacement during upgrade, below-fold investor rendering, live-provider behavior, CPU use, and peak memory remained unverified. [Stage 4 verdict](room.json#L18028)
 
+## Why three seats and these models
+
+We chose three seats because the loop needs exactly three roles: someone who sequences work, someone who writes it, and someone who can refuse it. The Implementer produces most of the tokens (about 64% of input in this run), so it runs the cheaper `gpt-6.2-sol` at medium effort. Review is where a wrong call is most expensive, so the Reviewer runs `gpt-6-astra` at high effort. In a pre-run review test, we planted three bugs in one stage-1 commit (an unchecked bearer scheme, a user missing from the idempotency scope, and an off-by-one `has_more`); `gpt-6.2-astra` at high effort found all three plus two further real defects, which is why the Reviewer seat uses an Astra model at high effort. Both rejections in this run came from the Reviewer, after the shipped checks had passed.
+
 ## Delivery time and model usage
 
 The interval from the sole human dispatch to Stage 4 acceptance was **1h 57m 03s**. The first-to-last seat text interval was **1h 56m 44s**, the room clock used for the competition tiebreak. The 1,281 exported events include seat messages and tool activity. The counters below are cumulative for each seat session. Input counts include cached input. A per-run monetary charge was unavailable. [Room export](room.json) · [Official rubric](https://github.com/band-ai/sf-buildathon-2026/blob/main/docs/participant-guide.md#rubric)
@@ -99,20 +103,17 @@ The interval from the sole human dispatch to Stage 4 acceptance was **1h 57m 03s
 
 The accepted Stage 4 starts with an exact-domain lite search. It queues new URLs for rendering, follows canonical originals, and issues additional queries to fill evidence gaps or investigate more competing sources. URL deduplication avoids some repeated requests. The service renders each queued group of pages before reassessing what the evidence supports. Rendering costs three mock units per URL and gives the service browser-visible text for candidate extraction and origin attribution. The strategy favors gathering original page evidence early, with fewer opportunities to skip marginal pages inside each group. [Stage 4 gathering code](stage-4/research.py#L348) · [Organizer page-text requirement](https://github.com/band-ai/sf-buildathon-2026/blob/704324580f8ac1f893dc2e0a0339b9b3905e7707/challenges/dossier/spec/stage-2.md#page-text)
 
-### Matched public workload
+### Public workload
 
-After the accepted run, we exercised `ce35abb` and three peer Stage 4 builds on the six companies with answer keys at both public mock epochs. Each build started from a reset service and mock, with the same fixture clock and the default 80-unit cap. We required exact selected values and quoted text served by the cited provider at the cited URL. We checked each selected value against the key’s support labels. The denominator includes the 94 expected non-null fields. We checked the two expected unknowns separately. [Pinned public corpus and key](https://github.com/band-ai/sf-buildathon-2026/tree/704324580f8ac1f893dc2e0a0339b9b3905e7707/challenges/dossier/web/corpus/sample)
+After the accepted run, we exercised `ce35abb` on the six companies with answer keys at both public mock epochs. The service started from a reset state and mock, with a fixed fixture clock and the default 80-unit cap. We required exact selected values and quoted text served by the cited provider at the cited URL, and checked each selected value against the key’s support labels. The denominator is the 94 expected non-null fields; we checked the two expected unknowns separately. [Pinned public corpus and key](https://github.com/band-ai/sf-buildathon-2026/tree/704324580f8ac1f893dc2e0a0339b9b3905e7707/challenges/dossier/web/corpus/sample)
 
-| Stage 4 build | Mock units | Correct fields | Units per correct field |
-| --- | ---: | ---: | ---: |
-| [Saharsh’s Dossier factory](https://github.com/itssaharsh/dossier-factory/commit/5e5e45ebd147021a2e46a0ce566c98a98bf68ef0) | 512 | 94/94 | 5.45 |
-| [DarkestFactory](https://github.com/Rebell-Leader/double-blind-factory/commit/1e603b16eb98c23cafa1741bdc543d92ddfec8e6) | 657 | 94/94 | 6.99 |
-| [Lights Out](https://github.com/zeyusuntt/lights-out/commit/a7228733bd425af053de0063ec2a3fc1ef68d873) | 681 | 94/94 | 7.24 |
-| **Dossier, this repository** | **778** | **94/94** | **8.28** |
+| Mock units | Correct fields | Units per correct field |
+| ---: | ---: | ---: |
+| 778 | 94/94 | 8.28 |
 
-We ran the same 12 cases twice per build. Both passes matched for per-case grades and billed units, and every service total matched its provider log. The post-run services ran as isolated host processes on a loopback-only network with Python 3.12.16. Lights Out used its WebRouter 0.12.0 pin. The other builds used WebRouter 0.15.0. This workload covers individual first builds and ordinary provider responses. The organizer’s scored workload and strategy benchmark are separate. [Official rubric](https://github.com/band-ai/sf-buildathon-2026/blob/main/docs/participant-guide.md#rubric)
+We ran the same 12 cases twice. Both passes matched for per-case grades and billed units, and the service total matched the provider log. This workload covers individual first builds and ordinary provider responses; the organizer’s scored workload is separate. [Official rubric](https://github.com/band-ai/sf-buildathon-2026/blob/main/docs/participant-guide.md#rubric)
 
-Our 778 units consisted of **480 for 160 rendered extracts**, **250 for ten research jobs**, and **48 for lite search**. Compared with Lights Out, we spent 219 more units on renders and saved 122 on search and research, for a net cost of 97 more units at the same accuracy. Rendered extraction accounted for about **62%** of our spend. An experiment for another run is to render smaller groups and reassess whether the current evidence settles the field or warrants another fetch. Compare candidate coverage, lineage, provider recovery, and cost for both versions on the same workload.
+The 778 units consisted of **480 for 160 rendered extracts**, **250 for ten research jobs**, and **48 for lite search**. Rendered extraction accounted for about **62%** of spend, so it is the first lever. The next experiment is to render smaller groups and reassess whether the current evidence settles the field before fetching more, then compare candidate coverage, lineage, provider recovery, and cost on the same workload.
 
 ### Live result
 
