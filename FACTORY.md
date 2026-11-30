@@ -1,6 +1,6 @@
 # Band factory
 
-**Buildathon draft.** Use the measurements and review evidence below when writing the entrant’s final account of the factory and its design choices. [Official submission instructions](https://github.com/band-ai/sf-buildathon-2026/blob/704324580f8ac1f893dc2e0a0339b9b3905e7707/docs/participant-guide.md#check-and-submit)
+The Dossier factory separated implementation from review so each stage received an independent verdict. The Coordinator advanced the run only after the Reviewer accepted the exact candidate commit. The record below covers the four-stage run in room `908b7142-e4bb-49d1-9ebc-647504728e06`. [Full room export](room.json) · [Official submission instructions](https://github.com/band-ai/sf-buildathon-2026/blob/704324580f8ac1f893dc2e0a0339b9b3905e7707/docs/participant-guide.md#check-and-submit)
 
 ## Seats
 
@@ -45,6 +45,17 @@ The Reviewer rejected two candidates after their public organizer suites had pas
 
 Stages 2 and 3 were accepted on their first submitted candidates. The separate review work included mock failure handling, historical reads and imports, evidence retention, and Chromium checks on the exact candidate revisions. [Run closeout](room.json#L18136)
 
+## Accepted stages
+
+| Stage | Accepted commit | Organizer, cumulative | USD currency | Chromium | Independent |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | `7d0a2787ba895e84b22e33d3f24b43b6cb576eba` | 122/122 | 13/13 | — | 135/135 |
+| 2 | `93c756e89bcc2bc08393fff839dfcdfe5548bc1d` | 134/134 | 13/13 | 12/12 | 80/80 |
+| 3 | `e26382402c53f329108be229674d57cb79e73717` | 143/143 | 13/13 | 12/12 | 133/133 |
+| 4 | `ce35abb4b6d635e9d6a82cc928c3bf2884f16fa0` | 153/153 | 13/13 | 12/12 | 190/190 |
+
+The organizer harness ran in isolated Docker. The Reviewer verified the exact commits, exercised mock research in every currency gate, and captured six browser routes at two viewport sizes from Stage 2 onward. [Verification](docs/verification.md) · [Final review](room.json#L18028)
+
 ## Delivery time and model usage
 
 The measured interval from the first to the last seat text message was **1 h 56 min 44 s**. The interval from the sole human dispatch to the Stage 4 acceptance message was **1 h 57 min 3 s**. The room export contains 1,281 events, including the human dispatch, seat messages and tool activity. [Full room export](room.json)
@@ -56,4 +67,6 @@ The measured interval from the first to the last seat text message was **1 h 56 
 | Reviewer | 20,871,559 | 20,481,920 | 98,161 |
 | **Total** | **80,148,811** | **79,062,016** | **298,722** |
 
-These are the final cumulative token counters from the three Codex seat sessions for this room. The input column includes cached tokens. No per-run model charge was available. The judged build used mock providers. The separate live Runway build reported 78 Nimble research units. [Runway response](dossier-runway.com.json)
+These are the final cumulative token counters from the three Codex seat sessions for this room. The input column includes cached tokens. No per-run model charge was available. The judged run used mock providers. Its measured examples included 1 unit for a Stage 1 evidence build, 33 units for a Stage 2 evidence build, 60 units across 20 Stage 3 temporal builds, and 8 units across two interrupted Stage 4 batch builds. [Run closeout](room.json#L18136)
+
+The separate live Runway build reported 78 Nimble research units and matched four of six benchmark fields after normalizing the headquarters name. Legal name remained unknown, and the service selected a $2 million seed round as cumulative funding. [Runway response](dossier-runway.com.json) · [Live comparison](docs/verification.md#live-runway-evidence)
